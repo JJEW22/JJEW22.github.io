@@ -1049,14 +1049,11 @@ export interface RareAnswerRow {
 //   'rarest' -- the highest-scoring rounds ever submitted, Deep Cut and up.
 //   'worst'  -- the lowest-scoring, Plankton only. Blanks and misses (a round
 //               with no listed answer and no accepted override) don't count.
-// Only dives whose submissions have closed: the other boards never show
-// answers, and these mustn't spoil a dive that's still open. A round scores
+// Every scored dive counts, today's included, so an answer lands on its board
+// as soon as it's scored. A round scores
 // (and shows) an accepted override's word in place of its answer. Ties go to
 // whoever got there first.
-export async function answerBoardRounds(
-	kind: 'rarest' | 'worst',
-	now = new Date()
-): Promise<RareRound[]> {
+export async function answerBoardRounds(kind: 'rarest' | 'worst'): Promise<RareRound[]> {
 	const pts = sql`(r->>'points')::float8`;
 	const qualifies =
 		kind === 'rarest'
@@ -1083,7 +1080,7 @@ export async function answerBoardRounds(
 		from krillion_submissions s
 		left join users u on u.id = s.user_id
 		cross join lateral jsonb_array_elements(coalesce(s.scored, '[]'::jsonb)) r
-		where s.date < ${openDiveDate(now)} and ${qualifies}
+		where ${qualifies}
 		order by ${order}, s.date, s.id
 		limit ${ANSWER_BOARD_LIMIT}
 	`;

@@ -1,8 +1,8 @@
 // src/routes/krillion/api/leaderboard/+server.ts
 // One day's board (guests included), the all-time averages (accounts only) and
 // the all-time rarest and worst answers. The day and all-time boards are
-// totals only; the answers boards do show answers, but only from dives whose
-// submissions have closed, so nothing here spoils a dive that's still open.
+// totals only; the answers boards show answers, today's included, as soon as
+// they're scored.
 // `?mine=12,15` lists dives this browser submitted as a guest, so those rows
 // are marked as the viewer's.
 import { json } from '@sveltejs/kit';

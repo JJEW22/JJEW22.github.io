@@ -145,13 +145,15 @@
 					<section id="ww-fate">
 						<h2>Fate</h2>
 						<p>
-							Every wizard has a <b>fate</b>: a number that says how much luck is on their side. It
-							starts at <b>0</b> (some heroes start elsewhere) and only changes permanently.
+							Every wizard has a <b>fate</b>: how much luck is on their side. It comes in two forms:
+							<b>prosperity</b>, which is on your side, and <b>doom</b>, which is against you. Your
+							fate is your prosperity minus your doom. It starts at <b>0</b> (some heroes start elsewhere)
+							and only changes permanently.
 						</p>
 						<ul>
 							<li>
-								<b>Roll for your turn.</b> At the start of your turn, roll the d20 and add your fate.
-								That total is the fate you have to spend this turn.
+								<b>Roll for your turn.</b> At the start of your turn, roll the d20, add your prosperity
+								and subtract your doom. That total is the fate you have to spend this turn.
 							</li>
 							<li>
 								<b>Spend it on spells.</b> A spell's <b>chance</b> is how much fate it costs to get its
@@ -353,8 +355,8 @@
 							</dd>
 							<dt>Fate</dt>
 							<dd>
-								Your luck. Your fate plus your start-of-turn roll is what you spend to cast spells.
-								See <a href="#ww-fate">Fate</a>.
+								Your luck: your prosperity minus your doom. Your fate plus your start-of-turn roll
+								is what you spend to cast spells. See <a href="#ww-fate">Fate</a>.
 							</dd>
 							<dt>Chance</dt>
 							<dd>
@@ -596,7 +598,7 @@
 						</p>
 						<ol>
 							<li>Take your piece off the board.</li>
-							<li>Lose 1 fate for the rest of the game.</li>
+							<li>Flip 1 of your prosperity to doom, for the rest of the game.</li>
 							<li>Discard 1 card from your hand and 1 card from your wealth.</li>
 							<li>
 								The player who killed you adds money to their wealth equal to your fate, ignoring

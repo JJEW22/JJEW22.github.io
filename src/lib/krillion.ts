@@ -510,6 +510,8 @@ export function matchAnswer<T extends { answer: string; count: number }>(
 // share keeps that row and adds where each round landed after rescoring.
 
 export const MISS_EMOJI = '⬛';
+// In place of 🫧 for an answer bad enough to be on the all-time worst answers.
+export const BOOT_EMOJI = '👢';
 
 // Rarity percentile: the share of the day's players whose answer to the
 // prompt was more common than yours, 0-100. The most-given answer is the 0th;
@@ -574,8 +576,19 @@ export function gameEmoji(points: number | null, miss: boolean): string {
 	return best.emoji;
 }
 
-export function rescoredEmoji(points: number, miss: boolean): string {
+// The worst-answers board's cutoff, from its points (worst first): a Plankton
+// round at or under it is on the board. Until the board is full, every
+// Plankton round is.
+export function worstCutoff(boardPoints: number[]): number {
+	return boardPoints.length >= ANSWER_BOARD_LIMIT
+		? boardPoints[ANSWER_BOARD_LIMIT - 1]
+		: PLANKTON_MAX;
+}
+
+// `worstMax` is worstCutoff(): a Plankton round at or under it gets 👢.
+export function rescoredEmoji(points: number, miss: boolean, worstMax = -Infinity): string {
 	if (miss || points <= 0) return MISS_EMOJI;
+	if (points < PLANKTON_MAX && points <= worstMax) return BOOT_EMOJI;
 	let emoji = RESCORED_TIERS[0].emoji;
 	for (const t of RESCORED_TIERS) if (points >= t.min) emoji = t.emoji;
 	return emoji;
@@ -591,7 +604,8 @@ export function rescoreShareText(
 	dayNumber: number,
 	gameScore: number | null,
 	updatedScore: number,
-	rounds: { gamePoints: number | null; points: number; miss: boolean }[]
+	rounds: { gamePoints: number | null; points: number; miss: boolean }[],
+	worstMax = -Infinity
 ): string {
 	const row = (f: (r: (typeof rounds)[number]) => string) => rounds.map(f).join('');
 	return [
@@ -602,7 +616,7 @@ export function rescoreShareText(
 		row(() => '⬇️'),
 		// Rescored by its points alone: an accepted override can score a round
 		// the game counted as a miss.
-		row((r) => rescoredEmoji(r.points, false)),
+		row((r) => rescoredEmoji(r.points, false, worstMax)),
 		row((r) => changeEmoji(r.gamePoints, r.points))
 	].join('\n');
 }

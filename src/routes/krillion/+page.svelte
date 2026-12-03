@@ -23,6 +23,7 @@
 		formatPercentile,
 		parsePaste,
 		rescoreShareText,
+		worstCutoff,
 		TOP_MAX,
 		TOP_MIN,
 		type PastedRound
@@ -166,7 +167,13 @@
 			: null;
 	$: shareText =
 		result?.status === 'scored' && result.updatedScore !== null
-			? rescoreShareText(result.dayNumber, result.gameScore, result.updatedScore, result.rounds)
+			? rescoreShareText(
+					result.dayNumber,
+					result.gameScore,
+					result.updatedScore,
+					result.rounds,
+					worstCutoff(boardWorst.map((r) => r.points))
+				)
 			: '';
 	let copied = false;
 
@@ -224,6 +231,7 @@
 	}
 	let boardView: 'day' | 'all' | 'rarest' | 'worst' = 'day';
 	let boardDate = '';
+	let boardToday = ''; // the dive still open, for highlighting its answers
 	let boardDay: LeaderRow[] = [];
 	let boardAll: AllTimeRow[] = [];
 	let boardRarest: RareAnswerRow[] = [];
@@ -244,6 +252,7 @@
 			const qs = parts.length ? `?${parts.join('&')}` : '';
 			const b = await fetch(`/krillion/api/leaderboard${qs}`).then((x) => x.json());
 			boardDate = b.date;
+			boardToday = b.today ?? '';
 			boardDay = b.day ?? [];
 			boardAll = b.allTime ?? [];
 			boardRarest = b.rarest ?? [];
@@ -871,9 +880,10 @@
 				ranks average rescored total for signed-in players, once they have {MIN_DIVES_FOR_AVERAGE}
 				dives. Those two are totals only, so they never spoil the dive. Rarest answers lists the {ANSWER_BOARD_LIMIT}
 				highest-scoring answers ever given (Deep Cut, {DEEP_CUT_MIN}+, and up); worst answers the {ANSWER_BOARD_LIMIT}
-				lowest (Plankton, under {PLANKTON_MAX}; blanks and misses don't count). Both only take dives
-				that have closed. {#if !me}<a href="{resolve('/account')}?redirect=/krillion">Sign in</a> to
-					count toward the averages.{/if}
+				lowest (Plankton, under {PLANKTON_MAX}; blanks and misses don't count). Answers from today's
+				dive are highlighted. A worst answer gets a 👢 in its share text. {#if !me}<a
+						href="{resolve('/account')}?redirect=/krillion">Sign in</a
+					> to count toward the averages.{/if}
 			</p>
 
 			{#if boardView === 'day'}
@@ -940,14 +950,16 @@
 						</thead>
 						<tbody>
 							{#each answerRows as r, i (i)}
-								<tr class:you={r.isYou}>
+								<tr class:you={r.isYou} class:fresh={r.date === boardToday}>
 									<td>{i + 1}</td>
 									<td><b>{r.answer}</b></td>
 									<td class="sub">{r.prompt}</td>
 									<td title={r.date}>#{r.dayNumber}</td>
 									<td
 										>{r.name}{#if r.guest}<span class="guest-flag">guest</span
-											>{/if}{#if r.isYou}<span class="you-flag">you</span>{/if}</td
+											>{/if}{#if r.isYou}<span class="you-flag">you</span
+											>{/if}{#if r.date === boardToday}<span class="today-flag">today</span
+											>{/if}</td
 									>
 									<td class="num"><b>{r.points.toFixed(1)}</b></td>
 								</tr>
@@ -975,7 +987,7 @@
 								title="Answers on the all-time top {ANSWER_BOARD_LIMIT} rarest answers"
 								>Top {ANSWER_BOARD_LIMIT}</th
 							><th class="num" title="Answers on the all-time {ANSWER_BOARD_LIMIT} worst answers"
-								>Bottom {ANSWER_BOARD_LIMIT}</th
+								>👢</th
 							></tr
 						>
 					</thead>
@@ -1536,6 +1548,19 @@
 
 	tr.you td {
 		background: #f0f7ff;
+	}
+
+	tr.fresh td {
+		background: #fff6d6;
+	}
+
+	.today-flag {
+		margin-left: 0.4rem;
+		padding: 0.05rem 0.4rem;
+		background: #b7791f;
+		border-radius: 10px;
+		font-size: 0.7rem;
+		color: #fff;
 	}
 
 	.guest-name {
