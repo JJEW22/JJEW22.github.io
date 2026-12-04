@@ -140,7 +140,6 @@
 		{ date: '2026-10-22', event: 'Session 0', kind: 'info' },
 		{ date: '2026-10-29', event: 'First day of league', kind: 'start' },
 		{ date: '2026-11-26', event: 'Off for Thanksgiving', kind: 'off' },
-		{ date: '2026-12-10', event: 'Winter Tournament', kind: 'tournament' },
 		{ date: '2026-12-24', event: 'Winter break (no games)', kind: 'off' },
 		{ date: '2026-12-31', event: 'Winter break (no games)', kind: 'off' },
 		{ date: '2027-01-07', event: 'Games resume', kind: 'info' },
@@ -2676,10 +2675,10 @@
 				Boston's premier Crokinole league <b>JP Flicks is back for a season 3</b>! We will meet
 				<b>Thursdays at 7pm</b>
 				and run till about 10pm. This seasons league is planned to go from late October to mid April
-				and will <b>feature 2 tournaments</b> that will have their own prizes. Because of the longer
+				and will <b>feature a tournament</b> that will have its own prizes. Because of the longer
 				format we only request that you believe you could make it to half the sessions and request
 				to join no later than the 3rd session.
-				<b>Check League Format for a full breakdown</b> of session dates and tournament dates.
+				<b>Check League Format for a full breakdown</b> of session dates and the tournament date.
 			</p>
 			<section class="tldr" aria-labelledby="tldr-title">
 				<h2 id="tldr-title">TL;DR</h2>
@@ -2696,7 +2695,7 @@
 					<li>
 						Winning the series (both games against a team, points combined) scores <b>2 points</b>.
 					</li>
-					<li>This year has <b>2 tournaments</b>, each with league points and prizes.</li>
+					<li>This year has <b>1 tournament</b>, with league points and prizes.</li>
 				</ul>
 			</section>
 			<Collapsible
@@ -2718,8 +2717,8 @@
 							play yourself).
 						</li>
 						<li>The winner of the league the team at the end with the most points!</li>
-						<li>2 <a href="#tournaments-section">Tournaments</a> that also award points</li>
-						<li>Prizes for winning the league and each of the tournaments</li>
+						<li>A <a href="#tournaments-section">tournament</a> that also awards points</li>
+						<li>Prizes for winning the league and the tournament</li>
 					</ul>
 					<h3>Differences</h3>
 					<ul>
@@ -2757,7 +2756,7 @@
 					That's <b>{LEAGUE_NIGHTS.length} league nights</b>, every Thursday from {scheduleDate(
 						LEAGUE_NIGHTS[0]
 					)} to {scheduleDate(LEAGUE_NIGHTS[LEAGUE_NIGHTS.length - 1])} apart from the breaks and the
-					tournament nights.
+					tournament night.
 					{#if SESSIONS_LEFT > 0}
 						<b>{SESSIONS_LEFT}</b>
 						{SESSIONS_LEFT === 1 ? 'is' : 'are'} still to come, and the Games Finder spreads each team's
@@ -2795,49 +2794,42 @@
 					<h3 id="tournaments-section">
 						<a href={resolve('/jpFlicks/tournament')}>Tournaments</a>
 					</h3>
-					This year we have 2 tournaments! Anyone including (those not in the league) can compete so
-					if you can only come for 1 day these are the ones to do it! The exact format of the tournament
-					will depend on the number of players but it will follow a round robin + elimination set up.
-					League points up for grabs (half awarded to each player in the team unless only 1 member of
-					the team is present)
+					This year we have 1 tournament! Anyone including (those not in the league) can compete so if
+					you can only come for 1 day this is the one to do it! The exact format of the tournament will
+					depend on the number of players but it will follow a round robin + elimination set up. League
+					points up for grabs (half awarded to each player in the team unless only 1 member of the team
+					is present)
 					<div class="table-wrapper">
 						<table class="basic-table">
 							<thead>
 								<tr>
 									<th>Place</th>
-									<th>Winter Tourney</th>
 									<th>Final Tourney</th>
 								</tr>
 							</thead>
 							<tbody>
 								<tr>
 									<td><b>1st</b></td>
-									<td>5 pts</td>
 									<td>6 pts</td>
 								</tr>
 								<tr>
 									<td><b>2nd</b></td>
-									<td>4 pts</td>
 									<td>5 pts</td>
 								</tr>
 								<tr>
 									<td><b>3rd</b></td>
-									<td>3 pts</td>
 									<td>4 pts</td>
 								</tr>
 								<tr>
 									<td><b>4th</b></td>
-									<td>2 pts</td>
 									<td>3 pts</td>
 								</tr>
 								<tr>
 									<td><b>5th-6th</b></td>
-									<td>1 pts</td>
 									<td>2 pts</td>
 								</tr>
 								<tr>
 									<td><b>7th-10th</b></td>
-									<td>-</td>
 									<td>1 pts</td>
 								</tr>
 							</tbody>
