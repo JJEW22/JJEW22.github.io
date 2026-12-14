@@ -250,6 +250,12 @@
 							>Greek legend: the bronze giant that guarded Crete. A possible boss</td
 						></tr
 					>
+					<tr
+						><td><b>The leprechaun</b></td><td><span class="open">Open</span></td><td
+							>Carries a pot of gold and is very hard to catch. Could grant a wish, with an LLM
+							deciding how the wish plays out</td
+						></tr
+					>
 				</tbody>
 			</table>
 		</div>

@@ -294,9 +294,38 @@
 							the turn if you don't play it).
 						</td>
 					</tr>
+					<tr>
+						<td><b>Holy site</b></td>
+						<td>Any</td>
+						<td><span class="open">Open</span></td>
+						<td>
+							Buffs a place: it produces faith, spreads the religion, gains another square, and so
+							on. A crossover with the "everything is religious" kind of religion.
+							<span class="open">Open</span> Which buffs, and how many places.
+						</td>
+					</tr>
 				</tbody>
 			</table>
 		</div>
+		<h3>One religion per tenet</h3>
+		<p>
+			Like in Civ, a tenet can only belong to <b>one religion at a time</b>. This also acts as a
+			natural cap on how many religions can exist.
+		</p>
+		<ul>
+			<li>
+				<b>Claiming a taken tenet.</b> A religion that wants a tenet another religion already has must
+				either get that religion to swap off it, or eradicate that religion.
+			</li>
+			<li>
+				<b>Forcing a swap.</b> Followers can wage this by ticking up a meter, the same way as any other
+				goal, until the other religion has to swap the tenet.
+			</li>
+		</ul>
+		<p class="aside">
+			<span class="open">Open</span> Whether there's an easier way to take a tenet, and what happens
+			when the tenet is locked in (or is the other religion's core tenet).
+		</p>
 		<h3>Who gets which tenets</h3>
 		<p>
 			To keep religions balanced, a follower only gets the religion's <b

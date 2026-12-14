@@ -196,6 +196,12 @@
 			<ul>
 				<li>A spell that removes an exhaustion from your hand. It's an exhaust card itself.</li>
 				<li>
+					<b>Special weapon strike:</b> applies a 1/1 dark ailment (1 damage, 1 turn, no extra effect)
+					on top of the strike. One of his 3 starting choices could instead make every strike apply a
+					1/1 dark ailment, with the special strike giving the dark ailment already on the target +1
+					damage and +1 duration.
+				</li>
+				<li>
 					<b>Stolen chest</b> (discovered, by stealing it from a city): Sid has to spend time picking
 					it open (an active rest): it has a total fate cost that he slowly ticks down until it opens.
 					Inside are two random artifacts and 100 knowledge.

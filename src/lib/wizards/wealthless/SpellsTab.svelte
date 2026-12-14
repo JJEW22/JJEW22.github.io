@@ -73,6 +73,13 @@
 							strikes have it. It replaces the old physical spell school.
 						</td>
 					</tr>
+					<tr>
+						<td><b>Fleeting</b></td>
+						<td>
+							Discarded at the end of the turn if you haven't played it.
+							<span class="open">Open</span> The name, and whether it's the same as ethereal.
+						</td>
+					</tr>
 				</tbody>
 			</table>
 		</div>

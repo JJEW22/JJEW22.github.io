@@ -1038,3 +1038,44 @@ The maximum capacity of faith of the faith bar is some base value plus a value t
 
 Prayer (card) - gain 5 faith. When this tenant is taken everyone who follows the religion gets a copy of this card. 
 
+
+Units when they are not commanded only wills use non card abilities.
+
+
+Religions could have tenets only be able to belong to 1 religion (like with civ). If a new religion wants to claim a used tenet either the other must swap off of it or they must eradicate that religion (or maybe there is an easier means taking a tenet) - they could wage this by effectively ticking up for one to swap a tenet (if it’s locked maybe something else). This helps to serve as a natural cap on the number of religions that can exist.
+
+
+Instead of physical spells there can be the forceful keyword that can be added to any spell or card and it means you add your strength to the attack (it appears on most strike based attacks)
+
+
+Wizards can also aquire the basic traits and start with 3 of them (almost always they will have the spell caster trait)
+
+
+Add defender as a basic trait and it makes fortifying cheaper 3.5 hours instead of 4.5 (idea is you can do ever action but you essentially are trained once you have the basic)
+
+
+Predetermination - tenet that provides a fate and cost discount to the left most card in hand (maybe also requires the first card played to be that one)
+
+
+Dreams - after a full nights rest get an ethereal copy of the highetened explore
+
+
+Fortitude % could be the probability you recover from an affliction on a turn. Each affliction can have levels and this determines odds of ticking down
+
+
+Holy site - religious tenet that buffs a place (makes it produce faith makes it spread religion, gives it another square, etc.) is essentially a cross over of the everything is religious religion type.
+
+
+Create a keyword that means the card is discarded at the end of turn
+
+
+Could add in the concept of wishes with LLMs
+
+
+Relayed to wish could add in a lebrecon with pot of golf (very hard to catch)
+
+
+Sid special weapon strike can apply a 1/1 poison in addition to the strike.
+
+
+One of the 3 initial upgrades could make this do every strike applied 1/1 poison and the special strike will upgrade a poison with +1/+1

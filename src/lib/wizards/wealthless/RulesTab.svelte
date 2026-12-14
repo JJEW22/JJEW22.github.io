@@ -321,7 +321,9 @@
 					<tr>
 						<td><b>Fortitude</b></td>
 						<td>Physical protection</td>
-						<td>Your maximum morale</td>
+						<td>
+							÷ 100, the chance each turn that an ailment ticks down a level (60 fortitude → 60%)
+						</td>
 					</tr>
 					<tr>
 						<td><b>Endurance</b></td>
@@ -381,7 +383,7 @@
 						><td><b>Health</b></td><td><span class="open">Open</span></td><td>The wizard dies</td
 						></tr
 					>
-					<tr><td><b>Morale</b></td><td>Fortitude</td><td>The wizard leaves</td></tr>
+					<tr><td><b>Morale</b></td><td>100, for everyone</td><td>The wizard leaves</td></tr>
 					<tr
 						><td><b>Food</b></td><td
 							><span class="open">Open</span> (the desert tummy trait raises it)</td
@@ -395,8 +397,9 @@
 		<h3>Health</h3>
 		<ul>
 			<li>
-				<b>Goes down</b> from damage in combat (fortitude gives physical protection), from ailments like
-				poison, and once food hits zero. Too much cold hurts too, if temperature is on.
+				<b>Goes down</b> from damage in combat (fortitude gives physical protection), from
+				<a href="#wl-ailments">ailments</a>, and once food hits zero. Too much cold hurts too, if
+				temperature is on.
 			</li>
 			<li>
 				<b>Comes back</b> slowly on its own each turn, by a flat amount that depends on how you
@@ -420,15 +423,42 @@
 				<b>To heal quickly:</b> healing spells (<b>Heal</b> restores 25 health, exactly balanced
 				against fireball; the weaker <b>Mend</b> works in and out of combat), potions, divine healing
 				paid for with faith, and healing aids like a crutch. A holy elemental sword heals every friendly
-				unit 1, and fruit heals a little.
+				unit 1, and vegetables heal a little.
 			</li>
 			<li>
 				<b>Places that heal:</b> people heal faster near the Fountain of Youth, at holy sites built by
 				a religious leader, and in warm springs like Krosslaug.
 			</li>
-			<li>Endurance decides how fast ailments like poison wear off.</li>
 			<li>A 1UP potion revives a character the moment they die.</li>
 		</ul>
+
+		<h3 id="wl-ailments">Ailments</h3>
+		<ul>
+			<li>
+				<b>Every ailment has a type</b>, one of the
+				<button type="button" class="link" on:click={() => pickTab('spells')}>spell schools</button
+				>, and is called by it: a fire ailment, a nature ailment. What each type means is left to
+				interpretation: a poison could be a nature or dark ailment, a burn a fire ailment, and so
+				on.
+			</li>
+			<li>
+				<b>Written damage/duration</b>, then any extra effect: a 1/1 fire ailment deals 1 damage for
+				1 turn and does nothing else.
+			</li>
+			<li>
+				<b>One ailment per type.</b> You can only have one ailment of each type at a time. A new one
+				of a type you already have only replaces it if it's worse: with a 2/2 fire ailment, a 1/1 fire
+				ailment is ignored, but with a 1/1, a 2/2 replaces it. Ailments of different types stack.
+			</li>
+			<li>
+				<b>Fortitude decides how fast ailments wear off.</b> Your fortitude, as a %, is the chance each
+				turn that an ailment ticks down a level.
+			</li>
+		</ul>
+		<p class="aside">
+			<span class="open">Open</span> Which ailment counts as worse when neither is bigger on both numbers
+			(a 3/1 against a 1/3).
+		</p>
 
 		<h3>Morale</h3>
 		<ul>
@@ -1167,14 +1197,15 @@
 		<h2>Food</h2>
 		<ul>
 			<li>
-				<b>Four food types:</b> fruit, vegetable, protein and carb, plus water. Eating all four counts
-				as eating more and boosts each one's effect; three of four gives part of the boost.
+				<b>Four food types:</b> fruit, vegetable, protein and carb, plus water. Each type has its
+				own special effect (below). Eating all four counts as eating more and
+				<b>doubles every effect</b>; three of four gives part of the boost.
 			</li>
 			<li>
-				<b>Eating</b> means slotting food into each type, plus a misc slot. Food in the misc slot triggers
-				its special effect (peppers make fire spells cheaper and warm you up). Some foods count as more
-				than one type (milk as protein or fat). Salt stops the rest from rotting. A coconut counts as
-				every type and gives water.
+				<b>Eating</b> means slotting food into each type, plus a misc slot. Food in the misc slot does
+				nothing on its own, but triggers its own special effect when you eat all four types (see below).
+				Some foods count as more than one type (milk as protein or fat). Salt stops the rest from rotting.
+				A coconut counts as every type and gives water.
 			</li>
 			<li>
 				Food rots over time. Salt halves how fast; spice adds a morale bonus. Both can go into
@@ -1188,6 +1219,29 @@
 				The cornucopia can go in any slot for free. A button can eat your best mix automatically.
 			</li>
 		</ul>
+		<h3>What each type does</h3>
+		<div class="table-wrap">
+			<table>
+				<thead><tr><th>Type</th><th>Effect</th><th>Eating all four</th></tr></thead>
+				<tbody>
+					<tr><td><b>Carb</b></td><td>Food in this slot fills you 25% more</td><td>50% more</td></tr
+					>
+					<tr
+						><td><b>Protein</b></td><td
+							>A small chance to raise your strength: 1% for each one eaten</td
+						><td>2% each</td></tr
+					>
+					<tr><td><b>Fruit</b></td><td>+0.1 morale</td><td>+0.2 morale</td></tr>
+					<tr><td><b>Vegetable</b></td><td>+0.1 health</td><td>+0.2 health</td></tr>
+					<tr
+						><td><b>Misc</b></td><td>Nothing</td><td
+							>A special effect unique to each food (peppers make fire spells cheaper and warm you
+							up)</td
+						></tr
+					>
+				</tbody>
+			</table>
+		</div>
 		<div class="options">
 			<h4>Earlier draft</h4>
 			<p>

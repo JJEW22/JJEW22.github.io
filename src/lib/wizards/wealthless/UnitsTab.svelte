@@ -64,6 +64,10 @@
 				trained units don't need orders for what they're trained in.
 			</li>
 			<li>
+				<b>No orders, no cards.</b> A unit that hasn't been ordered only uses its non-card abilities.
+				Playing cards from its hand needs an order.
+			</li>
+			<li>
 				<b>Communication.</b> Phones and other items let you see distant outposts and need fewer orders.
 				The free communication range grows over time.
 			</li>

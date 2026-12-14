@@ -294,8 +294,7 @@
 					>
 					<tr
 						><td><b>Poison</b></td><td>Common / epic</td><td
-							>Minor (common): 1 damage over 5 turns. Major (epic): 3 damage a turn until the enemy
-							dies</td
+							>Minor (common): a 1/2 nature ailment. Major (epic): a 5/3 nature ailment</td
 						></tr
 					>
 					<tr><td><b>Carrot juice</b></td><td>Common</td><td>Permanently see 1 tile further</td></tr
